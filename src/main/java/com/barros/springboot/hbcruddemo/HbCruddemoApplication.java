@@ -1,6 +1,7 @@
 package com.barros.springboot.hbcruddemo;
 
 import com.barros.springboot.hbcruddemo.dao.AppDAO;
+import com.barros.springboot.hbcruddemo.entity.Course;
 import com.barros.springboot.hbcruddemo.entity.Instructor;
 import com.barros.springboot.hbcruddemo.entity.InstructorDetail;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,8 +29,39 @@ public class HbCruddemoApplication {
 
 //            findInstructorDetail(appDAO);
 
-            deleteInstructorDetail(appDAO);
+//            deleteInstructorDetail(appDAO);
+
+            createInstructorWithCourses(appDAO);
         };
+    }
+
+    private void createInstructorWithCourses(AppDAO appDAO) {
+        // create instructor
+        Instructor tempInstructor =
+                new Instructor("Bk", "Tklapa", "bicolas@gmail.com");
+
+        // create the instructor details
+        InstructorDetail tempInstructorDetail =
+                new InstructorDetail
+                        ("https://www.youtube.com/channel/UCLkAepWjdylmXSltofFvsYQ",
+                        "Music");
+
+        tempInstructor.setInstructorDetail(tempInstructorDetail);
+
+        Course tempCourse1 = new Course("Air guitar - the ultimate guide");
+        Course tempCourse2 = new Course("The pinball - the ultimate guide");
+
+        //add courses to instructor
+        tempInstructor.add(tempCourse1);
+        tempInstructor.add(tempCourse2);
+
+        //save instructor
+        //This will also save the courses (because of CascadeType Persist
+        System.out.println("Saving instructor: " + tempInstructor);
+        System.out.println("The courses: " + tempInstructor.getCourses());
+        appDAO.save(tempInstructor);
+        System.out.println("Done!!");
+
     }
 
     private void deleteInstructorDetail(AppDAO appDAO) {
