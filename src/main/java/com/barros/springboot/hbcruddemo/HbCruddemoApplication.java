@@ -25,11 +25,6 @@ public class HbCruddemoApplication {
 
         return runner ->{
 
-//            createCourseAndReviews(appDAO);
-
-//            retrieveCourseAndReviews(appDAO);
-
-            deleteCourseAndReviews(appDAO);
         };
 
     }
