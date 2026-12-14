@@ -29,10 +29,21 @@ public class HbCruddemoApplication {
 
 //            addMoreCoursesToStudent(appDAO);
 
-            deleteCourse(appDAO);
+//            deleteCourse(appDAO);
+
+            deleteStudent(appDAO);
         };
 
 
+    }
+
+    private void deleteStudent(AppDAO appDAO) {
+        int theId = 1;
+
+        System.out.println("Deleting student: " + theId);
+        appDAO.deleteStudentById(theId);
+
+        System.out.println("Done!!");
     }
 
     private void addMoreCoursesToStudent(AppDAO appDAO) {

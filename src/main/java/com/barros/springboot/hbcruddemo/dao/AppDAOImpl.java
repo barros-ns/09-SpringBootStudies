@@ -176,4 +176,23 @@ public class AppDAOImpl implements AppDAO {
         return query.getSingleResult();
     }
 
+    @Override
+    @Transactional
+    public void deleteStudentById(int theId) {
+        //retrieve student
+        Student student = entityManager.find(Student.class, theId);
+
+        if(student != null){
+            //get courses
+            List<Course> courses = student.getCourses();
+
+            //Break association of all courses for the student
+            for(Course course : courses){
+                course.getStudents().remove(student);
+            }
+        }
+        //delete stdudent
+        entityManager.remove(student);
+    }
+
 }

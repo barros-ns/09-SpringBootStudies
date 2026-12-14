@@ -41,4 +41,6 @@ public interface AppDAO {
 
     Student findStudentAndCourseByStudentId(int theId);
 
+    void deleteStudentById(int theId);
+
 }
