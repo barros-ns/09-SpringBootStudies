@@ -3,6 +3,7 @@ package com.barros.springboot.hbcruddemo.dao;
 import com.barros.springboot.hbcruddemo.entity.Course;
 import com.barros.springboot.hbcruddemo.entity.Instructor;
 import com.barros.springboot.hbcruddemo.entity.InstructorDetail;
+import com.barros.springboot.hbcruddemo.entity.Student;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
 import org.springframework.stereotype.Repository;
@@ -119,6 +120,12 @@ public class AppDAOImpl implements AppDAO {
 
     @Override
     @Transactional
+    public void update(Student student) {
+        entityManager.merge(student);
+    }
+
+    @Override
+    @Transactional
     public void deleteCourseById(int theId) {
         Course course = entityManager.find(Course.class, theId);
         entityManager.remove(course);
@@ -156,4 +163,17 @@ public class AppDAOImpl implements AppDAO {
         //execute query
         return query.getSingleResult();
     }
+
+    @Override
+    public Student findStudentAndCourseByStudentId(int theId) {
+        TypedQuery<Student> query = entityManager.createQuery(
+                "select s from Student s " +
+                        "JOIN FETCH s.courses " +
+                        "where s.id=:data", Student.class
+        );
+        query.setParameter("data",theId);
+
+        return query.getSingleResult();
+    }
+
 }

@@ -23,9 +23,45 @@ public class HbCruddemoApplication {
         return runner ->{
 //            createCourseAndStudents(appDAO);
 
-            findCoursesAndStudents(appDAO);
+//            findCoursesAndStudents(appDAO);
+
+//            findStudentsAndCourses(appDAO);
+
+            addMoreCoursesToStudent(appDAO);
         };
 
+    }
+
+    private void addMoreCoursesToStudent(AppDAO appDAO) {
+        //Retrieve
+        int theId = 2;
+        Student student = appDAO.findStudentAndCourseByStudentId(theId);
+
+        //Create Courses
+        Course course1 = new Course("How to become a vscode pro player in 1 hour");
+        Course course2 = new Course("How to become a visonary in 1 second!!");
+        Course course3 = new Course("How to become a billionaire in 30 days");
+
+        //Set courses
+        student.addCourse(course1);
+        student.addCourse(course2);
+        student.addCourse(course3);
+
+        System.out.println("Updating student: " + student);
+        System.out.println("Associated Courses " + student.getCourses());
+
+        appDAO.update(student);
+
+        System.out.println("Done!");
+    }
+
+    private void findStudentsAndCourses(AppDAO appDAO) {
+        int theId = 2;
+
+        Student student = appDAO.findStudentAndCourseByStudentId(theId);
+
+        System.out.println(student);
+        System.out.println(student.getCourses());
     }
 
     private void findCoursesAndStudents(AppDAO appDAO) {
