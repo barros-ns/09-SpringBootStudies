@@ -21,4 +21,6 @@ public interface AppDAO {
     List<Course> findCourseByInstructorId(int theId);
 
     Instructor findInstructorByJoinFetch(int theId);
+
+    void update(Instructor tempInstructor);
 }
