@@ -33,7 +33,7 @@ public class HbCruddemoApplication {
     }
 
     private void deleteInstructorDetail(AppDAO appDAO) {
-        int theId =1;
+        int theId =4;
 
         System.out.println("Deleting instructor detail id: " + theId);
 
