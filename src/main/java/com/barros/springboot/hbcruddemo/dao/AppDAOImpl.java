@@ -1,10 +1,14 @@
 package com.barros.springboot.hbcruddemo.dao;
 
+import com.barros.springboot.hbcruddemo.entity.Course;
 import com.barros.springboot.hbcruddemo.entity.Instructor;
 import com.barros.springboot.hbcruddemo.entity.InstructorDetail;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Repository
 public class AppDAOImpl implements AppDAO {
@@ -59,5 +63,16 @@ public class AppDAOImpl implements AppDAO {
 
         //delete the instructor detail
         entityManager.remove(tempInstructorDetail);
+    }
+
+    @Override
+    public List<Course> findCourseByInstructorId(int theId) {
+        //create query
+        TypedQuery<Course> query = entityManager.createQuery
+                ("from Course where instructor.id= :data", Course.class);
+        query.setParameter("data", theId);
+
+        //execute query
+        return query.getResultList();
     }
 }

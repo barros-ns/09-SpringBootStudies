@@ -1,7 +1,10 @@
 package com.barros.springboot.hbcruddemo.dao;
 
+import com.barros.springboot.hbcruddemo.entity.Course;
 import com.barros.springboot.hbcruddemo.entity.Instructor;
 import com.barros.springboot.hbcruddemo.entity.InstructorDetail;
+
+import java.util.List;
 
 public interface AppDAO {
 
@@ -14,4 +17,6 @@ public interface AppDAO {
     InstructorDetail findInstructorDetailById(int theId);
 
     void deleteInstructorDetailById(int theId);
+
+    List<Course> findCourseByInstructorId(int theId);
 }
