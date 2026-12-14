@@ -28,4 +28,14 @@ public class AppDAOImpl implements AppDAO {
     public Instructor findInstructorById(int theId) {
         return entityManager.find(Instructor.class, theId);
     }
+
+    @Override
+    @Transactional
+    public void deleteInstructorById(int theId) {
+        //find instructor
+        Instructor tempInstructor = entityManager.find(Instructor.class, theId);
+
+        //delete it
+        entityManager.remove(tempInstructor);
+    }
 }

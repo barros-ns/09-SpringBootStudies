@@ -22,8 +22,17 @@ public class HbCruddemoApplication {
         return runner ->{
 //            createInstructor(appDAO);
 
-            findInstructor(appDAO);
+//            findInstructor(appDAO);
+
+            deleteInstructor(appDAO);
         };
+    }
+
+    private void deleteInstructor(AppDAO appDAO) {
+        int theId = 3;
+        System.out.println("Deleting instructor: " + theId + "...");
+        appDAO.deleteInstructorById(theId);
+        System.out.println("Instructor Deleted!");
     }
 
     private void findInstructor(AppDAO appDAO) {
