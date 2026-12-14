@@ -88,10 +88,10 @@ public class Instructor {
     public String toString() {
         return "Instructor{" +
                 "id=" + id +
-                ", firstName='" + firstName + '\'' +
-                ", lastName='" + lastName + '\'' +
-                ", email='" + email + '\'' +
-                ", instructorDetail=" + instructorDetail +
+                ", \nfirstName='" + firstName + '\'' +
+                ", \nlastName='" + lastName + '\'' +
+                ", \nemail='" + email + '\'' +
+                ", \ninstructorDetail=" + instructorDetail +
                 '}';
     }
 }

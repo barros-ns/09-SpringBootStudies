@@ -20,8 +20,25 @@ public class HbCruddemoApplication {
     public CommandLineRunner commandLineRunner(AppDAO appDAO){
 
         return runner ->{
-            createInstructor(appDAO);
+//            createInstructor(appDAO);
+
+            findInstructor(appDAO);
         };
+    }
+
+    private void findInstructor(AppDAO appDAO) {
+        int theId = 2;
+        System.out.println("Finding isntructor id: " + theId);
+
+        Instructor tempInstructor = appDAO.findInstructorById(theId);
+
+        System.out.println("---------\ntempInstructor: "
+                            + tempInstructor
+                            + "\n---------");
+        System.out.println("the associate instructorDetail only: "
+                            + tempInstructor.getInstructorDetail()
+                + "\n---------"
+        );
     }
 
     private void createInstructor(AppDAO appDAO) {
@@ -53,4 +70,6 @@ public class HbCruddemoApplication {
         appDAO.save(tempInstructor);
         System.out.println("Done!!");
     }
+
+
 }
