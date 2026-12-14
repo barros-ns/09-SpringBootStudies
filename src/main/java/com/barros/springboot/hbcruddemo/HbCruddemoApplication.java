@@ -1,10 +1,7 @@
 package com.barros.springboot.hbcruddemo;
 
 import com.barros.springboot.hbcruddemo.dao.AppDAO;
-import com.barros.springboot.hbcruddemo.entity.Course;
-import com.barros.springboot.hbcruddemo.entity.Instructor;
-import com.barros.springboot.hbcruddemo.entity.InstructorDetail;
-import com.barros.springboot.hbcruddemo.entity.Review;
+import com.barros.springboot.hbcruddemo.entity.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
@@ -24,9 +21,33 @@ public class HbCruddemoApplication {
     public CommandLineRunner commandLineRunner(AppDAO appDAO){
 
         return runner ->{
-
+            createCourseAndStudents(appDAO);
         };
 
+    }
+
+    private void createCourseAndStudents(AppDAO appDAO) {
+        //create course
+        Course tempCourse = new Course("How to Java in 30 minutes");
+
+        //create the students
+        Student tempStudent1 = new Student("Nicolas", "B", "b@gmail");
+        Student tempStudent2 = new Student("Pedro", "H", "b@gmail");
+        Student tempStudent3 = new Student("Nas", "n", "b@gmail");
+
+
+        //add student to the course
+        tempCourse.addStudent(tempStudent1);
+        tempCourse.addStudent(tempStudent2);
+        tempCourse.addStudent(tempStudent3);
+
+        //save the course and associated students
+        System.out.println("Saving course: " + tempCourse);
+        System.out.println("Saving students: " + tempCourse.getStudents());
+
+        appDAO.save(tempCourse);
+
+        System.out.println("Done!");
     }
 
     private void deleteCourseAndReviews(AppDAO appDAO) {
