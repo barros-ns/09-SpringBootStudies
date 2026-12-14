@@ -123,4 +123,23 @@ public class AppDAOImpl implements AppDAO {
         Course course = entityManager.find(Course.class, theId);
         entityManager.remove(course);
     }
+
+    @Override
+    @Transactional
+    public void save(Course course) {
+        entityManager.persist(course);
+    }
+
+    @Override
+    public Course findCourseAndReviewsByCourseId(int theId) {
+        //Create query
+        TypedQuery<Course> query = entityManager.createQuery(
+                "select c from Course c " +
+                        "JOIN FETCH c.reviews " +
+                        "where c.id=:data", Course.class);
+        query.setParameter("data", theId);
+        //execute query
+
+        return query.getSingleResult();
+    }
 }

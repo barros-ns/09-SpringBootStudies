@@ -4,6 +4,7 @@ import com.barros.springboot.hbcruddemo.dao.AppDAO;
 import com.barros.springboot.hbcruddemo.entity.Course;
 import com.barros.springboot.hbcruddemo.entity.Instructor;
 import com.barros.springboot.hbcruddemo.entity.InstructorDetail;
+import com.barros.springboot.hbcruddemo.entity.Review;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
@@ -23,32 +24,53 @@ public class HbCruddemoApplication {
     public CommandLineRunner commandLineRunner(AppDAO appDAO){
 
         return runner ->{
-//            createInstructor(appDAO);
 
-//            findInstructor(appDAO);
+//            createCourseAndReviews(appDAO);
 
-//            deleteInstructor(appDAO);
+//            retrieveCourseAndReviews(appDAO);
 
-//            findInstructorDetail(appDAO);
-
-//            deleteInstructorDetail(appDAO);
-
-//            createInstructorWithCourses(appDAO);
-
-//            findInstructorWithCourses(appDAO);
-
-//            findCoursesForInstructor(appDAO);
-
-//            findInstructorWithCoursesJoinFetch(appDAO);
-            
-//            updateInstructor(appDAO);
-
-//            updateCourse(appDAO);
-
-//            deleteInstructor(appDAO);
-
-            deleteCourse(appDAO);
+            deleteCourseAndReviews(appDAO);
         };
+
+    }
+
+    private void deleteCourseAndReviews(AppDAO appDAO) {
+        int theId = 11;
+
+        System.out.println("Deleting course id: " + theId);
+
+        appDAO.deleteCourseById(theId);
+
+        System.out.println("Done!");
+    }
+
+    private void retrieveCourseAndReviews(AppDAO appDAO) {
+        int theId = 11;
+
+        Course course = appDAO.findCourseAndReviewsByCourseId(theId);
+
+        System.out.println(course);
+        System.out.println(course.getReviews());
+    }
+
+    private void createCourseAndReviews(AppDAO appDAO) {
+        //create a course
+        Course tempCourse = new Course("How to skate 4 like a pro");
+
+        //add reviews
+        tempCourse.addReview(new Review("Love it"));
+        tempCourse.addReview(new Review("Great"));
+        tempCourse.addReview(new Review("Horrible"));
+
+
+        //save course
+        System.out.println("Saving the course");
+        System.out.println(tempCourse);
+        System.out.println(tempCourse.getReviews());
+
+        appDAO.save(tempCourse);
+
+        System.out.println("Done!");
     }
 
     private void deleteCourse(AppDAO appDAO) {
