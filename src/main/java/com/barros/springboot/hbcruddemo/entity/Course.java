@@ -43,11 +43,11 @@ public class Course {
         this.title = title;
     }
 
-    public Instructor getInstructorId() {
+    public Instructor getInstructor() {
         return instructor;
     }
 
-    public void setInstructorId(Instructor instructorId) {
+    public void setInstructor(Instructor instructorId) {
         this.instructor = instructorId;
     }
 

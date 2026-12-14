@@ -40,6 +40,14 @@ public class AppDAOImpl implements AppDAO {
         //find instructor
         Instructor tempInstructor = entityManager.find(Instructor.class, theId);
 
+       //get the courses
+        List<Course> courses = tempInstructor.getCourses();
+
+        //break associations
+        for(Course course : courses){
+            course.setInstructor(null);
+        }
+
         //delete it
         entityManager.remove(tempInstructor);
     }

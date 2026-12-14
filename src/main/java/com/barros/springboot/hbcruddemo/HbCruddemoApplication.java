@@ -43,7 +43,9 @@ public class HbCruddemoApplication {
             
 //            updateInstructor(appDAO);
 
-            updateCourse(appDAO);
+//            updateCourse(appDAO);
+
+            deleteInstructor(appDAO);
         };
     }
 
@@ -171,7 +173,7 @@ public class HbCruddemoApplication {
     }
 
     private void deleteInstructor(AppDAO appDAO) {
-        int theId = 3;
+        int theId = 1;
         System.out.println("Deleting instructor: " + theId + "...");
         appDAO.deleteInstructorById(theId);
         System.out.println("Instructor Deleted!");

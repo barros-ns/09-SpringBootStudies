@@ -111,7 +111,7 @@ public class Instructor {
         }
 
         courses.add(tempCourse); // set course for instructor
-        tempCourse.setInstructorId(this); //set instructor for course
+        tempCourse.setInstructor(this); //set instructor for course
     }
 
     @Override
