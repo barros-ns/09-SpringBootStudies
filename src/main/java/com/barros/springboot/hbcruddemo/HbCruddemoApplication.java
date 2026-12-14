@@ -27,8 +27,11 @@ public class HbCruddemoApplication {
 
 //            findStudentsAndCourses(appDAO);
 
-            addMoreCoursesToStudent(appDAO);
+//            addMoreCoursesToStudent(appDAO);
+
+            deleteCourse(appDAO);
         };
+
 
     }
 
