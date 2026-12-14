@@ -75,4 +75,19 @@ public class AppDAOImpl implements AppDAO {
         //execute query
         return query.getResultList();
     }
+
+    @Override
+    public Instructor findInstructorByJoinFetch(int theId) {
+        TypedQuery<Instructor> query = entityManager.createQuery(
+                "select i from Instructor i " +
+                        "JOIN FETCH i.courses " +
+                        "JOIN FETCH i.instructorDetail " +
+                        "where i.id = :data",
+                Instructor.class
+        );
+        query.setParameter("data",theId);
+
+
+        return query.getSingleResult();
+    }
 }

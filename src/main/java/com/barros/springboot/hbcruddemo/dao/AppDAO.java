@@ -19,4 +19,6 @@ public interface AppDAO {
     void deleteInstructorDetailById(int theId);
 
     List<Course> findCourseByInstructorId(int theId);
+
+    Instructor findInstructorByJoinFetch(int theId);
 }
