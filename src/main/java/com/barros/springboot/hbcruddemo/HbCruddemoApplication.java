@@ -24,8 +24,33 @@ public class HbCruddemoApplication {
 
 //            findInstructor(appDAO);
 
-            deleteInstructor(appDAO);
+//            deleteInstructor(appDAO);
+
+//            findInstructorDetail(appDAO);
+
+            deleteInstructorDetail(appDAO);
         };
+    }
+
+    private void deleteInstructorDetail(AppDAO appDAO) {
+        int theId =1;
+
+        System.out.println("Deleting instructor detail id: " + theId);
+
+        appDAO.deleteInstructorDetailById(theId);
+
+        System.out.println("Done!");
+    }
+
+    private void findInstructorDetail(AppDAO appDAO) {
+        int theId = 2;
+        System.out.println("Finding InstructorDetail: " + theId + "...");
+
+        InstructorDetail tempInstructorDetail = appDAO.findInstructorDetailById(theId);
+
+        System.out.println("Instructor detail: \n" + tempInstructorDetail);
+
+        System.out.println("Instructor referenced bi-directionally: \n" + tempInstructorDetail.getInstructor());
     }
 
     private void deleteInstructor(AppDAO appDAO) {
@@ -62,12 +87,12 @@ public class HbCruddemoApplication {
 
         // create instructor
         Instructor tempInstructor =
-                new Instructor("Malu", "Amorim", "balu@gmail.com");
+                new Instructor("Nicolas", "Barros", "bicolas@gmail.com");
 
         // create the instructor details
         InstructorDetail tempInstructorDetail =
                 new InstructorDetail("https://www.youtube.com/channel/UCLkAepWjdylmXSltofFvsYQ",
-                        "Maybe Pharmacy");
+                        "Music");
 
         tempInstructor.setInstructorDetail(tempInstructorDetail);
 
