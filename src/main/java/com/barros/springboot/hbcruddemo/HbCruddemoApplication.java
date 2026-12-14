@@ -41,8 +41,24 @@ public class HbCruddemoApplication {
 
 //            findInstructorWithCoursesJoinFetch(appDAO);
             
-            updateInstructor(appDAO);
+//            updateInstructor(appDAO);
+
+            updateCourse(appDAO);
         };
+    }
+
+    private void updateCourse(AppDAO appDAO) {
+        int theId = 10;
+
+        System.out.println("Finding course id: " + theId);
+        Course course = appDAO.findCourseById(theId);
+
+        course.setTitle("Master Yoyo Class in 4.5 hours");
+
+        System.out.println("Updating course...");
+        appDAO.update(course);
+
+        System.out.println("Done!");
     }
 
     private void updateInstructor(AppDAO appDAO) {
