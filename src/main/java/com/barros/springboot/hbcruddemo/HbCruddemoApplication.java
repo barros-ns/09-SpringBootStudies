@@ -21,9 +21,20 @@ public class HbCruddemoApplication {
     public CommandLineRunner commandLineRunner(AppDAO appDAO){
 
         return runner ->{
-            createCourseAndStudents(appDAO);
+//            createCourseAndStudents(appDAO);
+
+            findCoursesAndStudents(appDAO);
         };
 
+    }
+
+    private void findCoursesAndStudents(AppDAO appDAO) {
+        int theId = 10;
+
+        Course course = appDAO.findCourseAndStudentsByCourseId(theId);
+
+        System.out.println(course);
+        System.out.println(course.getStudents());
     }
 
     private void createCourseAndStudents(AppDAO appDAO) {
